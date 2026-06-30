@@ -147,7 +147,9 @@
 
   /* ---------- Render preview ---------- */
   function renderPreview() {
-    const cur = state.currency || "₹";
+    const cur = state.currency && state.currency.trim() ? state.currency.trim() : "₹";
+    // Always prefix the currency symbol to every monetary value, consistently.
+    const money = (v) => cur + " " + fmt(num(v));
 
     // Company
     $("#slipCompanyName").textContent = state.companyName || "Company Name";
@@ -180,7 +182,7 @@
       const valid = list.filter((i) => (i.label && i.label.trim()) || num(i.amount) !== 0);
       if (!valid.length) return '<tr><td class="muted">—</td><td class="amt muted">—</td></tr>';
       return valid.map((i) =>
-        "<tr><td>" + escapeHtml(i.label || "—") + '</td><td class="amt">' + cur + " " + fmt(num(i.amount)) + "</td></tr>"
+        "<tr><td>" + escapeHtml(i.label || "—") + '</td><td class="amt">' + money(i.amount) + "</td></tr>"
       ).join("");
     }
     $("#slipEarnings").innerHTML = rows(state.earnings);
@@ -191,9 +193,9 @@
     const totalDed = state.deductions.reduce((s, i) => s + num(i.amount), 0);
     const net = gross - totalDed;
 
-    $("#grossEarnings").textContent = cur + " " + fmt(gross);
-    $("#totalDeductions").textContent = cur + " " + fmt(totalDed);
-    $("#netPay").textContent = cur + " " + fmt(net);
+    $("#grossEarnings").textContent = money(gross);
+    $("#totalDeductions").textContent = money(totalDed);
+    $("#netPay").textContent = money(net);
     $("#netWords").textContent = "Amount in words: " + numberToWords(Math.max(0, net));
 
     // Notes
