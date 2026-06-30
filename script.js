@@ -25,7 +25,7 @@
     bankAccount: "",
     uan: "",
     currency: "₹",
-    notes: "This is a system generated payslip and does not require a signature.",
+    notes: "",
     logo: "",
     earnings: [
       { label: "Basic Salary", amount: "" },
